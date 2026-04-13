@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redo vs. Loop — Competitive Battlecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --page-bg: #F7F6F4;
+    --surface-bg: #FFFFFF;
+    --text-primary: #2A2A28;
+    --text-secondary: #5A5955;
+    --divider: #E4E3DF;
+    --gray-50: #F9F9F9;
+    --gray-100: #F0EFED;
+    --gray-200: #E4E3DF;
+    --gray-300: #C8C7C2;
+    --gray-400: #9B9A96;
+    --gray-600: #5A5955;
+    --gray-800: #2A2A28;
+    --black: #0D0D0D;
+    --white: #FFFFFF;
+    --orange: #FF4405;
+    --orange-light: rgba(255, 68, 5, 0.08);
+    --green: #16A34A;
+    --green-light: rgba(22, 163, 74, 0.08);
+    --red: #DC2626;
+    --red-light: rgba(220, 38, 38, 0.06);
+    --amber: #B45309;
+    --amber-light: rgba(180, 83, 9, 0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--page-bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 22px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── SITE HEADER ─────────────────────────────────────────── */
+  .site-header {
+    background: var(--black);
+    padding: 0 48px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .site-header .logo img { height: 22px; display: block; }
+  .site-header .badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────── */
+  .hero {
+    background: var(--black);
+    padding: 64px 48px 72px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 60px;
+    color: var(--white);
+    max-width: 720px;
+    margin-bottom: 24px;
+  }
+  .hero-title em { font-style: italic; color: rgba(255,255,255,0.45); }
+  .hero-subtitle {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 24px;
+    color: rgba(255,255,255,0.50);
+    max-width: 600px;
+    margin-bottom: 48px;
+  }
+  .hero-stats { display: flex; gap: 48px; flex-wrap: wrap; }
+  .hero-stat { display: flex; flex-direction: column; gap: 4px; }
+  .hero-stat .number {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat .number span { color: var(--orange); }
+  .hero-stat .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+  .hero-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.10);
+    height: 48px;
+    align-self: center;
+  }
+
+  /* ── CONTENT ──────────────────────────────────────────────── */
+  .content {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 48px 96px;
+  }
+
+  /* ── SECTIONS ─────────────────────────────────────────────── */
+  .section { padding-top: 64px; }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 36px;
+    color: var(--text-primary);
+    margin-bottom: 32px;
+  }
+  .section-divider {
+    height: 1px;
+    background: var(--divider);
+    margin: 64px 0 0;
+  }
+
+  /* ── VERDICT CARD ─────────────────────────────────────────── */
+  .verdict-card {
+    background: var(--surface-bg);
+    border: 1px solid var(--divider);
+    border-radius: 2px;
+    padding: 40px 48px;
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .verdict-headline {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 34px;
+    color: var(--text-primary);
+  }
+  .verdict-headline em { font-style: italic; color: var(--orange); }
+  .verdict-body { font-size: 13px; line-height: 22px; color: var(--text-secondary); }
+  .verdict-body p + p { margin-top: 12px; }
+
+  /* ── CONTEXT GRID ─────────────────────────────────────────── */
+  .context-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .context-box {
+    background: var(--surface-bg);
+    border: 1px solid var(--divider);
+    border-radius: 2px;
+    padding: 32px;
+  }
+  .context-box.redo { border-top: 3px solid var(--orange); }
+  .context-box.loop { border-top: 3px solid var(--gray-300); }
+  .context-box-logo {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 20px;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+  .context-box-tagline {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+  }
+  .context-box-desc {
+    font-size: 13px;
+    line-height: 21px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+  .context-tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .context-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: var(--gray-100);
+    color: var(--gray-600);
+  }
+  .context-tag.redo-tag { background: var(--orange-light); color: var(--orange); }
+
+  /* ── PRICING CALLOUT ──────────────────────────────────────── */
+  .pricing-callout {
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--red-light);
+    border: 1px solid rgba(220,38,38,0.15);
+    border-radius: 2px;
+  }
+  .pricing-callout-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+  .pricing-callout-rows { display: flex; flex-direction: column; gap: 4px; }
+  .pricing-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(220,38,38,0.08);
+  }
+  .pricing-row:last-child { border-bottom: none; }
+  .pricing-row .plan { font-weight: 600; color: var(--text-primary); }
+  .pricing-row .price { color: var(--red); font-weight: 600; }
+
+  /* ── COMPARISON TABLE ─────────────────────────────────────── */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 32px;
+  }
+  .comparison-table th {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    padding: 12px 20px;
+    text-align: left;
+    background: var(--gray-100);
+    border-bottom: 2px solid var(--divider);
+  }
+  .comparison-table th.redo-col {
+    color: var(--orange);
+    background: var(--orange-light);
+    border-bottom-color: var(--orange);
+  }
+  .comparison-table td {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-secondary);
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--divider);
+    vertical-align: top;
+  }
+  .comparison-table td.feature-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .comparison-table tr:last-child td { border-bottom: none; }
+  .comparison-table tr:nth-child(even) td { background: #FAFAF9; }
+  .comparison-table td strong { color: var(--text-primary); font-weight: 600; }
+
+  .check {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--green); font-weight: 600; font-size: 12px;
+  }
+  .check::before {
+    content: '';
+    display: inline-block; width: 14px; height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='7' fill='%2316A34A' fill-opacity='0.12'/%3E%3Cpath d='M4 7l2 2 4-4' stroke='%2316A34A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: cover;
+  }
+  .cross {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--gray-400); font-weight: 500; font-size: 12px;
+  }
+  .cross::before {
+    content: '';
+    display: inline-block; width: 14px; height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='7' fill='%239B9A96' fill-opacity='0.12'/%3E%3Cpath d='M5 5l4 4M9 5l-4 4' stroke='%239B9A96' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: cover;
+  }
+  .partial {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--amber); font-weight: 500; font-size: 12px;
+  }
+  .partial::before {
+    content: '';
+    display: inline-block; width: 14px; height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='7' fill='%23B45309' fill-opacity='0.10'/%3E%3Cpath d='M4 7h6' stroke='%23B45309' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: cover;
+  }
+
+  /* ── KNOCKOUT PUNCHES ─────────────────────────────────────── */
+  .punches-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .punch-card {
+    background: var(--surface-bg);
+    border: 1px solid var(--divider);
+    border-radius: 2px;
+    padding: 28px;
+  }
+  .punch-number {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--gray-200);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .punch-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    line-height: 23px;
+  }
+  .punch-title em { font-style: italic; color: var(--orange); }
+  .punch-body { font-size: 13px; line-height: 21px; color: var(--text-secondary); }
+  .punch-callout {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: var(--orange-light);
+    border-left: 2px solid var(--orange);
+    border-radius: 0 2px 2px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--orange);
+    line-height: 18px;
+    font-style: italic;
+  }
+
+  /* ── WIN STORIES ──────────────────────────────────────────── */
+  .stories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .story-card {
+    background: var(--surface-bg);
+    border: 1px solid var(--divider);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .story-header {
+    background: var(--black);
+    padding: 20px 24px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .story-brand {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 18px;
+    color: var(--white);
+  }
+  .story-badge {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+  .story-body { padding: 24px; }
+  .story-before {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .story-col-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+  }
+  .story-col-label.redo-label { color: var(--orange); }
+  .story-text { font-size: 12px; line-height: 19px; color: var(--text-secondary); }
+  .story-stat {
+    margin-top: 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .story-stat-number {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 28px;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .story-stat-label { font-size: 11px; color: var(--text-secondary); line-height: 15px; }
+
+  /* ── DISCOVERY QUESTIONS ──────────────────────────────────── */
+  .questions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 32px;
+  }
+  .question-item {
+    background: var(--surface-bg);
+    border: 1px solid var(--divider);
+    padding: 20px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .question-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gray-600);
+    margin-top: 1px;
+  }
+  .question-text { font-size: 13px; line-height: 20px; color: var(--text-primary); font-style: italic; }
+  .question-listen {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    font-style: normal;
+    line-height: 17px;
+  }
+  .question-listen strong { color: var(--orange); font-style: normal; font-weight: 600; }
+
+  /* ── PROOF POINTS ─────────────────────────────────────────── */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .proof-card {
+    background: var(--surface-bg);
+    border: 1px solid var(--divider);
+    border-radius: 2px;
+    padding: 24px;
+    text-align: center;
+  }
+  .proof-number {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .proof-number .accent { color: var(--orange); }
+  .proof-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    line-height: 15px;
+  }
+
+  /* ── FUD COUNTER ──────────────────────────────────────────── */
+  .fud-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 32px;
+  }
+  .fud-table th {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    padding: 12px 20px;
+    text-align: left;
+    background: var(--gray-100);
+    border-bottom: 2px solid var(--divider);
+  }
+  .fud-table th.truth-col {
+    color: var(--orange);
+    background: var(--orange-light);
+    border-bottom-color: var(--orange);
+  }
+  .fud-table td {
+    padding: 16px 20px;
+    font-size: 13px;
+    line-height: 20px;
+    border-bottom: 1px solid var(--divider);
+    vertical-align: top;
+  }
+  .fud-table tr:last-child td { border-bottom: none; }
+  .fud-table tr:nth-child(even) td { background: #FAFAF9; }
+  .fud-table td.fud-text { color: var(--text-secondary); font-style: italic; }
+  .fud-table td.truth-text { color: var(--text-primary); font-weight: 500; }
+
+  /* ── CLOSING ──────────────────────────────────────────────── */
+  .closing {
+    margin-top: 64px;
+    background: var(--black);
+    border-radius: 2px;
+    padding: 56px 64px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+  }
+  .closing-headline {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 40px;
+    margin-bottom: 12px;
+  }
+  .closing-sub { font-size: 14px; color: rgba(255,255,255,0.50); line-height: 22px; }
+  .closing-cta {
+    flex-shrink: 0;
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    text-decoration: none;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────────────── */
+  .site-footer {
+    background: var(--black);
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .site-footer .footer-left { font-size: 10px; color: var(--gray-400); letter-spacing: 0.06em; }
+  .site-footer .footer-right { font-size: 10px; color: var(--gray-400); letter-spacing: 0.06em; text-transform: uppercase; }
+
+
+  /* ── RESPONSIVE ───────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .punches-grid { grid-template-columns: 1fr 1fr; }
+    .stories-grid { grid-template-columns: 1fr; }
+    .questions-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .site-header { padding: 0 24px; }
+    .hero { padding: 48px 24px 56px; }
+    .hero-title { font-size: 36px; line-height: 42px; }
+    .content { padding: 0 24px 64px; }
+    .verdict-card { grid-template-columns: 1fr; gap: 24px; }
+    .context-grid { grid-template-columns: 1fr; }
+    .punches-grid { grid-template-columns: 1fr; }
+    .proof-grid { grid-template-columns: repeat(2, 1fr); }
+    .closing { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── SITE HEADER ──────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="logo">
+    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQwIiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgMTQwIDQ1IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMTQwIiBoZWlnaHQ9IjQ0LjMwNDIiIGZpbGw9IiMxNDE0MTQiLz4KPHBhdGggZD0iTTEzMC41MDYgMjIuMDg1QzEzMC41MDYgMjQuMTk0NyAxMzAuMDcyIDI4Ljk1IDEyNS4yOTYgMzIuMTk4M0MxMjQuMDYgMzMuMDM1NSAxMjIuODU4IDMzLjYwNDggMTIxLjQ1NSAzNC4wMDY2QzEyMC4wODYgMzQuNDA4NSAxMTguMDE1IDM0LjgxMDMgMTE0LjY3NSAzNC44MTAzQzEwOS42NjUgMzQuODEwMyAxMDYuNjI2IDMzLjcwNTIgMTA0LjcyMiAzMi41NjY3QzEwNC4wODggMzIuMTk4MyAxMDIuOTE5IDMxLjQyODEgMTAxLjc1IDMwLjAyMTZDOTkuMjQ0NyAyNi45NzQyIDk5LjE0NDUgMjMuODkzNCA5OS4xNDQ1IDIyLjM4NjRDOTkuMTQ0NSAxNi40MjU2IDEwMi4zMTcgMTMuNDQ1MiAxMDQuMjU1IDEyLjEzOTJDMTA2LjI1OSAxMC43NjYyIDEwOS4xMzEgOS41NjA2MyAxMTQuNDA4IDkuNDkzNjVDMTE1LjQ3NyA5LjQ5MzY1IDExNi41MTIgOS40OTM2NSAxMTcuNTgxIDkuNTk0MTJDMTIzLjgyNiAxMC4wOTY0IDEyNi43MzIgMTIuNTc0NSAxMjguMzY5IDE0LjkxODdDMTI5LjEzNyAxNi4wNTcyIDEzMC41MDYgMTguNTAxOCAxMzAuNTA2IDIyLjA4NVpNMTIxLjgyMiAyMi4xNTJDMTIxLjgyMiAxOS4xMzgxIDEyMC41NTMgMTcuMjI5MyAxMTkuNjg1IDE2LjQ1OTFDMTE5LjM1MSAxNi4xMjQyIDExOC41NDkgMTUuNTIxNCAxMTcuNDE0IDE1LjExOTZDMTE2LjgxMyAxNC45MTg3IDExNi4xNzggMTQuNzUxMiAxMTQuOTA5IDE0Ljc1MTJDMTEzLjgwNyAxNC43NTEyIDExMi45MDUgMTQuODUxNyAxMTEuODcgMTUuMjg3QzEwOS4wOTcgMTYuNDU5MSAxMDcuODI4IDE5LjMwNTUgMTA3LjgyOCAyMi4xODU1QzEwNy44MjggMjIuNjIwOCAxMDcuODYyIDIzLjgyNjQgMTA4LjI5NiAyNS4wNjU0QzEwOC45NjQgMjYuOTc0MiAxMTAuMzMzIDI4LjQxNDIgMTExLjg3IDI5LjE4NDRDMTEyLjczOCAyOS42MTk3IDExMy44MDcgMjkuOTU0NiAxMTUuMjQzIDI5Ljk1NDZDMTE2LjM3OSAyOS45NTQ2IDExNy4zNDcgMjkuNzUzNyAxMTguMDgyIDI5LjQxODhDMTIwLjg1NCAyOC4yMTMyIDEyMS44MjIgMjUuMzY2OCAxMjEuODIyIDIyLjE1MloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik05Ni43MzI2IDI3LjM3NkM5Ni43MzI2IDI3LjM3NiA5Ni43MzI2IDI3LjM3NiA5Ni43MzI2IDI3LjM3NkM5Ni43MzI2IDI3LjM3NiA5NC4zMjc5IDMwLjE4OSA5My45MjcxIDMwLjY5MTNDOTMuMDkyMSAzMS41Mjg1IDkxLjY4OTQgMzIuMzMyMiA5MS4xODg0IDMyLjYwMDFDOTAuMTE5NiAzMy4xNjk0IDg4LjY4MzUgMzMuNTM3NyA4Ny40ODExIDMzLjgzOTFDODYuNjEyNyAzNC4wMDY2IDg0LjI0MTQgMzQuMDA2NiA4NC4yNDE0IDM0LjAwNjZINjkuMjc4N1YxMC4zNjQzSDgyLjY3MTdDODMuNjA2OCAxMC4zNjQzIDg0LjU0MiAxMC4zOTc3IDg1LjQ3NzIgMTAuNDY0N0M5MC45NTQ2IDEwLjkzMzUgOTMuMzU5MyAxMy4yNDQ0IDk0Ljc2MjEgMTUuMjg2OUM5Ni43NjYgMTguMTY2OSA5Ni44MzI4IDIxLjE4MDggOTYuODMyOCAyMi40NTMzWk04OC41ODMzIDIyLjI1MjRDODguNTgzMyAyMS41MTU3IDg4LjQ4MzEgMTguODcwMSA4Ni40MTIzIDE3LjI2MjdDODQuNjQyMiAxNS45MjMyIDgyLjEzNzMgMTUuOTkwMiA4MS41Njk1IDE1Ljk5MDJINzcuNTI4MlYyOC42NDg1SDgxLjgzNjdDODIuMzA0MyAyOC42NDg1IDgyLjgwNTMgMjguNjE1IDgzLjMwNjIgMjguNTQ4MUM4Ni4yMTE5IDI4LjE3OTcgODcuMjQ3MyAyNi44NzM3IDg3LjgxNTEgMjUuNjY4MUM4OC41NDk5IDI0LjE2MTIgODguNTgzMyAyMi44ODg2IDg4LjU4MzMgMjIuMjUyNFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik02NS4yNTUzIDM0LjAwNjZINDAuMDcyNVYxMC4zNjQzSDY0Ljk1NDdWMTUuNjU1M0g0OC41MjI0VjE5LjUzOTlINjMuNzE5VjI0Ljg2NDRINDguNTIyNFYyOC42NDg1SDY1LjI1NTNWMzQuMDA2NloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zNi42NDcxIDM0LjAwNjZIMjcuMzI4OEwyMi40NTI2IDI1LjQwMDJIMTcuOTc3MVYzNC4wMDY2SDkuNDkzNzdWMTAuMzY0M0gyNi44NjEyQzMwLjAzNDEgMTAuMzY0MyAzMy4wNzM0IDEwLjU5ODcgMzQuOTc3MiAxMy42MTI2QzM1LjQxMTQgMTQuMzE1OCAzNi4xNzk1IDE1LjcyMjMgMzYuMTc5NSAxNy44NjU1QzM2LjE3OTUgMTguOTcwNiAzNS45NDU3IDIyLjExODQgMzIuOTczMiAyMy43NTkzQzMyLjQwNTUgMjQuMDk0MiAzMS45NzEzIDI0LjI2MTYgMzAuNzY4OSAyNC41NjNMMzYuNjQ3MSAzNC4wMDY2Wk0yNy43NjMgMTcuODk5QzI3Ljc2MyAxNy42OTgxIDI3LjcyOTYgMTcuMTYyMyAyNy4zOTU2IDE2LjY5MzRDMjYuODI3OCAxNS44NTYyIDI1Ljg5MjcgMTUuNzIyMyAyNC45OTA5IDE1LjcyMjNIMTcuOTc3MVYyMC4wNzU3SDI0LjMyMjlDMjUuOTI2MSAyMC4wNzU3IDI2Ljc2MSAxOS44NzQ4IDI3LjI5NTQgMTkuMjM4NUMyNy43Mjk2IDE4LjcwMjcgMjcuNzYzIDE4LjE2NjkgMjcuNzYzIDE3Ljg5OVoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=" alt="Redo">
+  </div>
+  <div class="badge">Competitive Battlecard</div>
+</header>
+
+<!-- ── HERO ─────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-eyebrow">Redo vs. Loop Returns</div>
+  <h1 class="hero-title">
+    Returns that recover revenue,<br>
+    <em>not just process refunds.</em>
+  </h1>
+  <p class="hero-subtitle">
+    Loop has been in the returns space since 2017. As brands grow, they often find their returns stack becoming more expensive and more fragmented than it needs to be. This guide walks through what Redo does differently — and why 400+ brands have made the switch.
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="number"><span>400</span>+</div>
+      <div class="label">Brands switched from Loop</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="number"><span>20</span>%</div>
+      <div class="label">Avg. exchange rate increase</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="number">$<span>100</span>K+</div>
+      <div class="label">Annual label savings (typical)</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="number"><span>45</span>min</div>
+      <div class="label">To go live</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAIN CONTENT ──────────────────────────────────────────── -->
+<div class="content">
+
+  <!-- VERDICT -->
+  <div class="verdict-card">
+    <div>
+      <div class="section-label">The Core Argument</div>
+      <div class="verdict-headline">
+        More revenue recovery.<br>
+        <em>Fewer apps. Zero fees.</em>
+      </div>
+    </div>
+    <div class="verdict-body">
+      <p>Most merchants find that their returns stack costs more than it should — software fees, per-label costs, and separate apps to cover tracking, support, and package protection add up quickly. Redo brings all of that under one roof: returns, exchanges, package protection, order tracking, and customer support, with labels covered and no monthly fee.</p>
+      <p>The result is higher exchange rates, lower overhead, and a post-purchase experience customers actually enjoy — all without a contract tying you in.</p>
+    </div>
+  </div>
+
+  <!-- WHAT EACH DOES -->
+  <div class="section">
+    <div class="section-label">Understanding the Products</div>
+    <div class="section-title">What each platform actually is</div>
+    <div class="context-grid">
+
+      <div class="context-box redo">
+        <div class="context-box-logo">Redo</div>
+        <div class="context-box-tagline">Full post-purchase platform · Free</div>
+        <div class="context-box-desc">
+          Redo is a consumer-funded post-purchase platform. Merchants pay zero — software, labels, and everything in between. Revenue comes from the Checkout Plus coverage opt-in purchased by shoppers. Redo handles all of returns, exchanges, package protection, order tracking, customer support, and customer accounts under one roof, with AI-powered exchange recommendations built in from day one.
+        </div>
+        <div class="context-tag-list">
+          <span class="context-tag redo-tag">Returns &amp; Exchanges</span>
+          <span class="context-tag redo-tag">Package Protection</span>
+          <span class="context-tag redo-tag">Order Tracking</span>
+          <span class="context-tag redo-tag">Customer Support</span>
+          <span class="context-tag redo-tag">Customer Accounts</span>
+          <span class="context-tag redo-tag">No Contracts</span>
+        </div>
+      </div>
+
+      <div class="context-box loop">
+        <div class="context-box-logo">Loop Returns</div>
+        <div class="context-box-tagline">Returns platform · Paid tiers + labels</div>
+        <div class="context-box-desc">
+          Loop is a dedicated returns platform founded in 2017. Merchants pay a monthly software fee (Essential at $155/mo or Advanced at $340/mo) plus per-label costs. Key features — fraud detection, advanced exchanges, shop-on-site — are locked behind higher plans. Exchanges process through Stripe, creating accounting complexity. Auto-renewing contracts make it difficult and legally risky to leave. Loop acquired Wonderment (order tracking) in late 2024 but does not offer package protection or a native support product.
+        </div>
+        <div class="pricing-callout">
+          <div class="pricing-callout-label">Loop Cost to Merchant</div>
+          <div class="pricing-callout-rows">
+            <div class="pricing-row"><span class="plan">Essential</span><span class="price">$155/mo + per-label fees</span></div>
+            <div class="pricing-row"><span class="plan">Advanced</span><span class="price">$340/mo + per-label fees</span></div>
+            <div class="pricing-row"><span class="plan">Enterprise</span><span class="price">Custom pricing + auto-renewing contract</span></div>
+            <div class="pricing-row"><span class="plan">Redo</span><span style="color:var(--green);font-weight:600;">$0 — always. Labels covered.</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="section">
+    <div class="section-label">Feature Comparison</div>
+    <div class="section-title">Side by side</div>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th style="width:26%">Capability</th>
+          <th class="redo-col" style="width:37%">Redo</th>
+          <th style="width:37%">Loop Returns</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="feature-name">Software fee</td>
+          <td><span class="check">$0 — always</span></td>
+          <td><span class="cross">$155–$340/mo</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Plus per-label costs on every return</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Return label costs</td>
+          <td><span class="check">Redo covers all labels</span></td>
+          <td><span class="cross">Merchant pays per label</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Typical: $4–$7 per label at scale</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Contracts</td>
+          <td><span class="check">No contract — ever</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">"We earn your business every single day"</span></td>
+          <td><span class="cross">Auto-renewing contracts</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Hard to exit; legal action used to retain merchants</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Exchange processing</td>
+          <td><span class="check">Shopify Draft Orders</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Clean accounting — all in Shopify, no reconciliation needed</span></td>
+          <td><span class="cross">Stripe for upsells</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Shopify doesn't see the amount — requires Loop's "Adjustment Report" to reconcile</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">AI exchange recommendations</td>
+          <td><span class="check">Built in — base tier</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">AI-powered suggestions drive exchanges vs. refunds</span></td>
+          <td><span class="partial">Manual exchange flows</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">No AI recommendation engine</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">A/B testing on return policies</td>
+          <td><span class="check">Included</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Test return flows to optimize exchange rate</span></td>
+          <td><span class="cross">Not available</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Fraud detection</td>
+          <td><span class="check">Included — base tier</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Rules by customer behavior, order history, product type</span></td>
+          <td><span class="partial">Advanced+ plan only</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Locked behind $340/mo plan</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">AI free-form return reasons</td>
+          <td><span class="check">Deep product-level insights</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">AI-analyzed free-form responses reveal exactly why specific products are returned — surfacing quality issues, sizing problems, and description gaps you can act on</span></td>
+          <td><span class="partial">Predefined generic reasons only</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">No AI analysis; no product-level insight</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">AI Exchange Agent</td>
+          <td><span class="check">Trainable — learns over time</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">AI agent can be trained on your catalog and customer patterns; automatically improves exchange recommendations as it processes more returns</span></td>
+          <td><span class="cross">Not available</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Package protection</td>
+          <td><span class="check">Compliant coverage via insurance partner</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Backed by a licensed insurance carrier — fully compliant, no self-insurance risk for the merchant</span></td>
+          <td><span class="cross">Not offered</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Order tracking</td>
+          <td><span class="check">Native branded tracking page</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Fully native to the Redo platform — no separate app or integration required</span></td>
+          <td><span class="partial">Via Wonderment acquisition (2024)</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Bolt-on addition, not a native part of the returns experience</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Customer support tools</td>
+          <td><span class="check">Native support inbox</span></td>
+          <td><span class="cross">Not included</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Redo's support response time</td>
+          <td><span class="check">&lt;2 minutes</span></td>
+          <td><span class="cross">Notoriously slow</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Support often tries to upsell to higher tier instead of resolving issues</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Onboarding time</td>
+          <td><span class="check">~45 minutes</span></td>
+          <td><span class="cross">Weeks to months</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Poor onboarding is a recurring complaint in Loop displacements</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Platform scope</td>
+          <td><span class="check">Returns + 4 additional products</span></td>
+          <td><span class="cross">Returns only</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Replaces 1 app. Redo replaces 4–5.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- 6 KNOCKOUT PUNCHES -->
+  <div class="section">
+    <div class="section-label">Why Redo Wins</div>
+    <div class="section-title">The six knockout punches</div>
+    <div class="punches-grid">
+
+      <div class="punch-card">
+        <div class="punch-number">01</div>
+        <div class="punch-title">Loop uses <em>Stripe.</em> That's an accounting nightmare.</div>
+        <div class="punch-body">When a customer does an exchange in Loop, Stripe collects the delta — not Shopify. That means Shopify never sees that revenue. Merchants are forced to download Loop's "Adjustment Report" just to reconcile their books. Finance teams hate this. Redo creates Shopify draft orders for every exchange — clean, native, no extra step.</div>
+        <div class="punch-callout">"Our CFO was the one who pushed hardest to switch. Stripe in the exchange flow was an accounting nightmare." — Alphalete</div>
+      </div>
+
+      <div class="punch-card">
+        <div class="punch-number">02</div>
+        <div class="punch-title">Do the math on <em>what Loop actually costs.</em></div>
+        <div class="punch-body">Most merchants on Loop don't know their all-in number. Walk them through it: monthly software fee + average labels per month × their per-label rate. A brand processing 500 returns/month at $5/label plus a $155 software fee is spending over $2,700/month. Redo: $0. That math is devastating to Loop in any honest conversation.</div>
+        <div class="punch-callout">"They were saving over $100K annually on shipping label costs alone." — ASRV</div>
+      </div>
+
+      <div class="punch-card">
+        <div class="punch-number">03</div>
+        <div class="punch-title">No contract means we <em>have to be better</em> every day.</div>
+        <div class="punch-body">Loop's auto-renewing contracts are its retention strategy, not its product. Brands feel trapped. Loop's support urgency spikes at renewal time — that's the tell. Redo has no contract because we'd rather earn the business every month. That commitment to quality is something Loop structurally can't match.</div>
+        <div class="punch-callout">"No contract gave our Head of CS comfort knowing they had to provide exceptional support whenever we reached out." — Alphalete</div>
+      </div>
+
+      <div class="punch-card">
+        <div class="punch-number">04</div>
+        <div class="punch-title">Redo is <em>one platform.</em> Loop is one product.</div>
+        <div class="punch-body">Every capability Loop doesn't have is another monthly bill — package protection, order tracking, a support inbox. Most Loop merchants are running 3–5 apps alongside it. Redo consolidates all of that. Show them what they're paying across their stack vs. Redo's $0. The consolidation math often closes deals before the returns comparison even matters.</div>
+        <div class="punch-callout">"They switched from Loop and Route simultaneously. One platform, everything covered." — Alphalete</div>
+      </div>
+
+      <div class="punch-card">
+        <div class="punch-number">05</div>
+        <div class="punch-title">Feature paywalls mean <em>you pay more to get what you need.</em></div>
+        <div class="punch-body">Fraud detection is locked behind Advanced ($340/mo). Advanced exchanges are gated. Shop-on-site glitches in the lower tier. Loop's upsell model means the support team's job is to push merchants up a plan, not resolve their problem. Redo includes fraud detection, all exchange types, and A/B testing in the base product.</div>
+        <div class="punch-callout">"Key settings are typically kept behind a paywall. Loop support always pushed to subscribe to a higher plan." — ASRV</div>
+      </div>
+
+      <div class="punch-card">
+        <div class="punch-number">06</div>
+        <div class="punch-title">Redo's exchange rates are <em>dramatically higher.</em></div>
+        <div class="punch-body">This is the outcome that matters most: when customers initiate returns, how many convert to exchanges instead of refunds? ASRV's exchange rate went from 13% on Loop to 38% on Redo. That delta — 25 percentage points — represents tens of thousands of dollars in retained revenue per month. Better exchange flows, AI recommendations, and shop-on-site that actually works.</div>
+        <div class="punch-callout">ASRV: 13% exchange rate on Loop → 38% on Redo. $100K+ annual label savings on top.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- WIN STORIES -->
+  <div class="section">
+    <div class="section-label">Proof — Real Brands, Real Results</div>
+    <div class="section-title">Three brands that made the switch</div>
+    <div class="stories-grid">
+
+      <div class="story-card">
+        <div class="story-header">
+          <div class="story-brand">ASRV</div>
+          <div class="story-badge">Loop → Redo</div>
+        </div>
+        <div class="story-body">
+          <div class="story-before">
+            <div class="story-col-label">On Loop</div>
+            <div class="story-text">Essential plan with features locked behind paywall. Poor onboarding meant constant support calls. Loop pushed upgrades instead of resolving issues. ~10K orders/month at 10% return rate, paying $6–7/label.</div>
+          </div>
+          <div>
+            <div class="story-col-label redo-label">On Redo</div>
+            <div class="story-text">45-minute onboarding. Sub-2-min support response. Full feature access from day one. Saving $100K+ annually on labels alone.</div>
+            <div class="story-stat">
+              <div class="story-stat-number">13% → 38%</div>
+            </div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Exchange rate after switching</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-header">
+          <div class="story-brand">Alphalete</div>
+          <div class="story-badge">Loop + Route → Redo</div>
+        </div>
+        <div class="story-body">
+          <div class="story-before">
+            <div class="story-col-label">On Loop</div>
+            <div class="story-text">Most expensive Loop plan. Glitchy shop-on-site forced them to turn it off, killing exchanges. Loop banner blocked site header. Stripe frustrated their CFO. Support went quiet except at renewal time. Route added a separate monthly bill.</div>
+          </div>
+          <div>
+            <div class="story-col-label redo-label">On Redo</div>
+            <div class="story-text">Replaced Loop and Route simultaneously. Clean Shopify draft orders (no Stripe). Smooth shop-on-site. No contract gave Head of CS peace of mind. Stakeholders across ops, finance, and ecomm all satisfied.</div>
+            <div class="story-stat">
+              <div class="story-stat-number">$510K</div>
+            </div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Net benefit since implementing Redo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-header">
+          <div class="story-brand">Liquid Death</div>
+          <div class="story-badge">Loop → Redo</div>
+        </div>
+        <div class="story-body">
+          <div class="story-before">
+            <div class="story-col-label">On Loop</div>
+            <div class="story-text">Loop was costing them thousands of dollars while key admin controls remained locked behind higher-tier plans. Growing brand hitting Loop's pricing ceiling with no path to features they needed without upgrading.</div>
+          </div>
+          <div>
+            <div class="story-col-label redo-label">On Redo</div>
+            <div class="story-text">Full feature access from day one — no paywall, no upgrade conversations, no contracts. Significant cost reduction across software and labels.</div>
+            <div class="story-stat">
+              <div class="story-stat-number">$0</div>
+            </div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Monthly software cost on Redo (was thousands on Loop)</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- DISCOVERY QUESTIONS -->
+  <div class="section">
+    <div class="section-label">In the Field</div>
+    <div class="section-title">Discovery questions that open Loop deals</div>
+    <div class="questions-grid">
+
+      <div class="question-item">
+        <div class="question-num">1</div>
+        <div>
+          <div class="question-text">"Walk me through what happens when a customer initiates a return today. Where does it break down?"</div>
+          <div class="question-listen"><strong>Listen for:</strong> Exchanges that get stuck, support tickets that pile up, shop-on-site issues.</div>
+        </div>
+      </div>
+
+      <div class="question-item">
+        <div class="question-num">2</div>
+        <div>
+          <div class="question-text">"What are you paying for returns today — not just the platform fee, but shipping labels and Stripe processing, the whole picture?"</div>
+          <div class="question-listen"><strong>Listen for:</strong> Merchants who don't know their all-in number. Do the math for them live.</div>
+        </div>
+      </div>
+
+      <div class="question-item">
+        <div class="question-num">3</div>
+        <div>
+          <div class="question-text">"When's the last time you tried to get support from Loop? How'd that go?"</div>
+          <div class="question-listen"><strong>Listen for:</strong> Slow responses, being pushed toward a plan upgrade, feeling like a number.</div>
+        </div>
+      </div>
+
+      <div class="question-item">
+        <div class="question-num">4</div>
+        <div>
+          <div class="question-text">"Are you under contract right now? When does it renew?"</div>
+          <div class="question-listen"><strong>Listen for:</strong> Frustration about being locked in. Qualify timeline and begin building the business case for renewal.</div>
+        </div>
+      </div>
+
+      <div class="question-item">
+        <div class="question-num">5</div>
+        <div>
+          <div class="question-text">"How are you handling exchanges — can customers shop your full catalog or just swap for the same item?"</div>
+          <div class="question-listen"><strong>Listen for:</strong> Feature limitations, plan upgrade frustrations, exchange rate disappointment.</div>
+        </div>
+      </div>
+
+      <div class="question-item">
+        <div class="question-num">6</div>
+        <div>
+          <div class="question-text">"Are you using other tools alongside Loop — package protection, order tracking, customer support? What does that stack cost you?"</div>
+          <div class="question-listen"><strong>Listen for:</strong> Multiple app bills, coordination pain, desire to consolidate. This is often where the biggest dollar delta lives.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- WHAT LOOP SAYS (FUD counter) -->
+  <div class="section">
+    <div class="section-label">What Loop Says About Us</div>
+    <div class="section-title">Their FUD — and the truth</div>
+    <table class="fud-table">
+      <thead>
+        <tr>
+          <th style="width:40%">What Loop's Sales Team Says</th>
+          <th class="truth-col" style="width:60%">The Truth</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fud-text">"Redo is new and unproven."</td>
+          <td class="truth-text">400+ brands have switched <em>from Loop to Redo</em>. We process millions of returns annually. ASRV, Alphalete, Liquid Death — not exactly small names.</td>
+        </tr>
+        <tr>
+          <td class="fud-text">"Free means you get what you pay for."</td>
+          <td class="truth-text">Our model aligns incentives: we earn revenue when your customers choose coverage. That means we're invested in your success, not in locking you in. No hidden fees, no feature paywalls, no upgrade pressure.</td>
+        </tr>
+        <tr>
+          <td class="fud-text">"They ship buggy code."</td>
+          <td class="truth-text">We ship fast and iterate fast. Our merchants have direct access to engineering when issues arise. Loop's "stability" comes from slow development — and their shop-on-site is glitchy enough that merchants have had to turn it off entirely.</td>
+        </tr>
+        <tr>
+          <td class="fud-text">"They don't have enterprise integrations."</td>
+          <td class="truth-text">Ask which integrations specifically. Our list is growing rapidly and we build custom when needed. Loop's years of integrations often don't matter because merchants' core tools (Shopify, Gorgias, Klaviyo) are already covered.</td>
+        </tr>
+        <tr>
+          <td class="fud-text">"Switching is risky and disruptive."</td>
+          <td class="truth-text">Redo goes live in 45 minutes. We'll run parallel for as long as needed. And with no contract, if we don't deliver you can leave tomorrow. Loop can't say that.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- PROOF POINTS -->
+  <div class="section">
+    <div class="section-label">By the Numbers</div>
+    <div class="section-title">Redo at a glance</div>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-number"><span class="accent">3,500</span>+</div>
+        <div class="proof-label">Brands on platform</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-number"><span class="accent">400</span>+</div>
+        <div class="proof-label">Brands switched from Loop</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-number"><span class="accent">20</span>%</div>
+        <div class="proof-label">Avg. exchange rate lift</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-number">$<span class="accent">0</span></div>
+        <div class="proof-label">Software fee — ever</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;padding:24px 32px;background:var(--surface-bg);border:1px solid var(--divider);border-radius:2px;">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.10em;text-transform:uppercase;color:var(--gray-400);margin-bottom:16px;">Brands on Redo</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;">
+        <span style="font-family:'Instrument Serif',Georgia,serif;font-size:16px;color:var(--text-primary);">Cozy Earth</span>
+        <span style="color:var(--divider)">·</span>
+        <span style="font-family:'Instrument Serif',Georgia,serif;font-size:16px;color:var(--text-primary);">Portland Leather Goods</span>
+        <span style="color:var(--divider)">·</span>
+        <span style="font-family:'Instrument Serif',Georgia,serif;font-size:16px;color:var(--text-primary);">Malbon Golf</span>
+        <span style="color:var(--divider)">·</span>
+        <span style="font-family:'Instrument Serif',Georgia,serif;font-size:16px;color:var(--text-primary);">TaylorMade</span>
+        <span style="color:var(--divider)">·</span>
+        <span style="font-family:'Instrument Serif',Georgia,serif;font-size:16px;color:var(--text-primary);">Sunday Red</span>
+        <span style="color:var(--divider)">·</span>
+        <span style="font-family:'Instrument Serif',Georgia,serif;font-size:16px;color:var(--text-primary);">Alphalete</span>
+        <span style="color:var(--divider)">·</span>
+        <span style="font-family:'Instrument Serif',Georgia,serif;font-size:16px;color:var(--text-primary);">ASRV</span>
+        <span style="color:var(--divider)">·</span>
+        <span style="font-family:'Instrument Serif',Georgia,serif;font-size:16px;color:var(--text-primary);">Liquid Death</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <div>
+      <div class="closing-headline">Ready to see the difference firsthand?</div>
+      <div class="closing-sub">We'll walk through the full platform — exchanges, the draft order flow, A/B testing, and everything else — in under 30 minutes. No contract required, obviously.</div>
+    </div>
+    <a href="https://redo.com" class="closing-cta" target="_blank">Book a Demo</a>
+  </div>
+
+</div>
+
+<!-- ── SITE FOOTER ────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-left">Redo · April 2026 · Competitive Intelligence</div>
+  <div class="footer-right">Confidential</div>
+</footer>
+
+</body>
+</html>
