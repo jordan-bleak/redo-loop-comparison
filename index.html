@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Redo vs. Loop — Competitive Battlecard</title>
+<title>Redo vs. Loop: Competitive Battlecard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -154,28 +154,71 @@
     margin: 64px 0 0;
   }
 
-  /* ── VERDICT CARD ─────────────────────────────────────────── */
-  .verdict-card {
+  /* ── BUSINESS CASE CARD ───────────────────────────────────── */
+  .business-case {
     background: var(--surface-bg);
     border: 1px solid var(--divider);
     border-radius: 2px;
-    padding: 40px 48px;
+    padding: 48px;
     margin-top: 64px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: center;
   }
-  .verdict-headline {
+  .business-case-header {
+    margin-bottom: 36px;
+  }
+  .business-case-headline {
     font-family: 'Instrument Serif', Georgia, serif;
     font-size: 26px;
     font-weight: 400;
     line-height: 34px;
     color: var(--text-primary);
+    margin-top: 8px;
   }
-  .verdict-headline em { font-style: italic; color: var(--orange); }
-  .verdict-body { font-size: 13px; line-height: 22px; color: var(--text-secondary); }
-  .verdict-body p + p { margin-top: 12px; }
+  .business-case-headline em { font-style: italic; color: var(--orange); }
+  .business-case-subline {
+    font-size: 13px;
+    line-height: 22px;
+    color: var(--text-secondary);
+    margin-top: 10px;
+    max-width: 580px;
+  }
+  .business-case-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .bc-bucket {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bc-bucket-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--divider);
+    margin-bottom: 2px;
+  }
+  .bc-item {
+    border-left: 2px solid var(--orange);
+    padding: 10px 14px;
+    background: #fff;
+    border-radius: 0 2px 2px 0;
+  }
+  .bc-item-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 18px;
+  }
+  .bc-item-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 18px;
+    margin-top: 3px;
+  }
 
   /* ── CONTEXT GRID ─────────────────────────────────────────── */
   .context-grid {
@@ -596,7 +639,7 @@
     .hero { padding: 48px 24px 56px; }
     .hero-title { font-size: 36px; line-height: 42px; }
     .content { padding: 0 24px 64px; }
-    .verdict-card { grid-template-columns: 1fr; gap: 24px; }
+    .business-case-columns { grid-template-columns: 1fr; gap: 24px; }
     .context-grid { grid-template-columns: 1fr; }
     .punches-grid { grid-template-columns: 1fr; }
     .proof-grid { grid-template-columns: repeat(2, 1fr); }
@@ -622,7 +665,7 @@
     <em>not just process refunds.</em>
   </h1>
   <p class="hero-subtitle">
-    Loop has been in the returns space since 2017. As brands grow, they often find their returns stack becoming more expensive and more fragmented than it needs to be. This guide walks through what Redo does differently — and why 400+ brands have made the switch.
+    Loop has been in the returns space since 2017. As brands grow, they often find their returns stack becoming more expensive and more fragmented than it needs to be. This guide walks through what Redo does differently, and why 400+ brands have made the switch.
   </p>
   <div class="hero-stats">
     <div class="hero-stat">
@@ -650,18 +693,58 @@
 <!-- ── MAIN CONTENT ──────────────────────────────────────────── -->
 <div class="content">
 
-  <!-- VERDICT -->
-  <div class="verdict-card">
-    <div>
-      <div class="section-label">The Core Argument</div>
-      <div class="verdict-headline">
-        More revenue recovery.<br>
-        <em>Fewer apps. Zero fees.</em>
-      </div>
+  <!-- BUSINESS CASE -->
+  <div class="business-case">
+    <div class="business-case-header">
+      <div class="section-label">The Business Case</div>
+      <div class="business-case-headline">What your business looks like<br><em>after you make the switch.</em></div>
+      <div class="business-case-subline">You're paying a monthly fee for a returns platform. Here's what free, and a lot more capable, actually looks like.</div>
     </div>
-    <div class="verdict-body">
-      <p>Most merchants find that their returns stack costs more than it should — software fees, per-label costs, and separate apps to cover tracking, support, and package protection add up quickly. Redo brings all of that under one roof: returns, exchanges, package protection, order tracking, and customer support, with labels covered and no monthly fee.</p>
-      <p>The result is higher exchange rates, lower overhead, and a post-purchase experience customers actually enjoy — all without a contract tying you in.</p>
+    <div class="business-case-columns">
+
+      <!-- BUCKET 1: MAKE MORE MONEY -->
+      <div class="bc-bucket">
+        <div class="bc-bucket-label">Make more money</div>
+        <div class="bc-item">
+          <div class="bc-item-title">Higher exchange rates, more retained revenue</div>
+          <div class="bc-item-desc">Shoppers get a personalized recommendation with a clear reason it fits them, making them far more likely to exchange than refund. Revenue stays in the business.</div>
+        </div>
+        <div class="bc-item">
+          <div class="bc-item-title">Final sale without killing conversion</div>
+          <div class="bc-item-desc">Offer final sale items confidently. Shoppers buy knowing they're covered. You protect margin without losing the sale.</div>
+        </div>
+      </div>
+
+      <!-- BUCKET 2: SPEND LESS -->
+      <div class="bc-bucket">
+        <div class="bc-bucket-label">Spend less</div>
+        <div class="bc-item">
+          <div class="bc-item-title">$0 software fee. Forever.</div>
+          <div class="bc-item-desc">No monthly platform fee, no plan tiers to outgrow. The returns stack stops being a recurring cost center.</div>
+        </div>
+        <div class="bc-item">
+          <div class="bc-item-title">Lower label costs</div>
+          <div class="bc-item-desc">In-country consolidation, smarter routing, and physical logistics partnerships cut the per-return cost on labels significantly.</div>
+        </div>
+        <div class="bc-item">
+          <div class="bc-item-title">Replace 5–6 apps with one</div>
+          <div class="bc-item-desc">Returns, exchanges, order tracking, customer support, package protection, warranties, and recycling. All native to Redo.</div>
+        </div>
+      </div>
+
+      <!-- BUCKET 3: DO MORE -->
+      <div class="bc-bucket">
+        <div class="bc-bucket-label">Do more</div>
+        <div class="bc-item">
+          <div class="bc-item-title">Grow internationally without penalizing shoppers</div>
+          <div class="bc-item-desc">In-country return processing across the US, Canada, UK, EU, and Australia makes international returns economically viable for you and your customers.</div>
+        </div>
+        <div class="bc-item">
+          <div class="bc-item-title">Know exactly what's coming back and why</div>
+          <div class="bc-item-desc">Physical verification and grading at the warehouse level gives you real disposition data. AI-analyzed return reasons surface sizing, quality, and description issues by product.</div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -675,7 +758,7 @@
         <div class="context-box-logo">Redo</div>
         <div class="context-box-tagline">Full post-purchase platform · Free</div>
         <div class="context-box-desc">
-          Redo is a consumer-funded post-purchase platform. Merchants pay zero — software, labels, and everything in between. Revenue comes from the Checkout Plus coverage opt-in purchased by shoppers. Redo handles all of returns, exchanges, package protection, order tracking, customer support, and customer accounts under one roof, with AI-powered exchange recommendations built in from day one.
+          Redo is a consumer-funded post-purchase platform. Merchants pay zero. Software, labels, and everything in between. Revenue comes from the Checkout Plus coverage opt-in purchased by shoppers. Redo handles all of returns, exchanges, package protection, order tracking, customer support, and customer accounts under one roof, with AI-powered exchange recommendations built in from day one.
         </div>
         <div class="context-tag-list">
           <span class="context-tag redo-tag">Returns &amp; Exchanges</span>
@@ -685,13 +768,21 @@
           <span class="context-tag redo-tag">Customer Accounts</span>
           <span class="context-tag redo-tag">No Contracts</span>
         </div>
+        <div class="pricing-callout" style="border-color: var(--orange); background: #fff8f6;">
+          <div class="pricing-callout-label" style="color: var(--orange);">Redo Cost to Merchant</div>
+          <div class="pricing-callout-rows">
+            <div class="pricing-row"><span class="plan">Software</span><span style="color:var(--green);font-weight:600;">$0, always</span></div>
+            <div class="pricing-row"><span class="plan">Return labels</span><span style="color:var(--green);font-weight:600;">Covered</span></div>
+            <div class="pricing-row"><span class="plan">Contract</span><span style="color:var(--green);font-weight:600;">None. Ever.</span></div>
+          </div>
+        </div>
       </div>
 
       <div class="context-box loop">
         <div class="context-box-logo">Loop Returns</div>
         <div class="context-box-tagline">Returns platform · Paid tiers + labels</div>
         <div class="context-box-desc">
-          Loop is a dedicated returns platform founded in 2017. Merchants pay a monthly software fee (Essential at $155/mo or Advanced at $340/mo) plus per-label costs. Key features — fraud detection, advanced exchanges, shop-on-site — are locked behind higher plans. Exchanges process through Stripe, creating accounting complexity. Auto-renewing contracts make it difficult and legally risky to leave. Loop acquired Wonderment (order tracking) in late 2024 but does not offer package protection or a native support product.
+          Loop is a dedicated returns platform founded in 2017. Merchants pay a monthly software fee (Essential at $155/mo or Advanced at $340/mo) plus per-label costs. Key features (fraud detection, advanced exchanges, shop-on-site) are locked behind higher plans. Exchanges process through Stripe, creating accounting complexity. Auto-renewing contracts make it difficult to leave. Loop acquired Wonderment (order tracking) in late 2024 and offers package protection, support solution, etc. through 3rd parties.
         </div>
         <div class="pricing-callout">
           <div class="pricing-callout-label">Loop Cost to Merchant</div>
@@ -699,7 +790,6 @@
             <div class="pricing-row"><span class="plan">Essential</span><span class="price">$155/mo + per-label fees</span></div>
             <div class="pricing-row"><span class="plan">Advanced</span><span class="price">$340/mo + per-label fees</span></div>
             <div class="pricing-row"><span class="plan">Enterprise</span><span class="price">Custom pricing + auto-renewing contract</span></div>
-            <div class="pricing-row"><span class="plan">Redo</span><span style="color:var(--green);font-weight:600;">$0 — always. Labels covered.</span></div>
           </div>
         </div>
       </div>
@@ -724,7 +814,7 @@
       <tbody>
         <tr>
           <td class="feature-name">Software fee</td>
-          <td><span class="check">$0 — always</span></td>
+          <td><span class="check">$0, always</span></td>
           <td><span class="cross">$155–$340/mo</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Plus per-label costs on every return</span></td>
         </tr>
         <tr>
@@ -734,17 +824,17 @@
         </tr>
         <tr>
           <td class="feature-name">Contracts</td>
-          <td><span class="check">No contract — ever</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">"We earn your business every single day"</span></td>
+          <td><span class="check">No contract. Ever.</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">"We earn your business every single day"</span></td>
           <td><span class="cross">Auto-renewing contracts</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Hard to exit; legal action used to retain merchants</span></td>
         </tr>
         <tr>
           <td class="feature-name">Exchange processing</td>
-          <td><span class="check">Shopify Draft Orders</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Clean accounting — all in Shopify, no reconciliation needed</span></td>
-          <td><span class="cross">Stripe for upsells</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Shopify doesn't see the amount — requires Loop's "Adjustment Report" to reconcile</span></td>
+          <td><span class="check">Shopify Draft Orders</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Clean accounting, all in Shopify. No reconciliation needed.</span></td>
+          <td><span class="cross">Stripe for upsells</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Shopify doesn't see the amount. Requires Loop's "Adjustment Report" to reconcile.</span></td>
         </tr>
         <tr>
           <td class="feature-name">AI exchange recommendations</td>
-          <td><span class="check">Built in — base tier</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">AI-powered suggestions drive exchanges vs. refunds</span></td>
+          <td><span class="check">Built in, base tier</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">AI-powered suggestions drive exchanges vs. refunds</span></td>
           <td><span class="partial">Manual exchange flows</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">No AI recommendation engine</span></td>
         </tr>
         <tr>
@@ -754,27 +844,42 @@
         </tr>
         <tr>
           <td class="feature-name">Fraud detection</td>
-          <td><span class="check">Included — base tier</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Rules by customer behavior, order history, product type</span></td>
+          <td><span class="check">Included, base tier</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Rules by customer behavior, order history, product type</span></td>
           <td><span class="partial">Advanced+ plan only</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Locked behind $340/mo plan</span></td>
         </tr>
         <tr>
           <td class="feature-name">AI free-form return reasons</td>
-          <td><span class="check">Deep product-level insights</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">AI-analyzed free-form responses reveal exactly why specific products are returned — surfacing quality issues, sizing problems, and description gaps you can act on</span></td>
+          <td><span class="check">Deep product-level insights</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">AI-analyzed free-form responses reveal exactly why specific products are returned, surfacing quality issues, sizing problems, and description gaps you can act on</span></td>
           <td><span class="partial">Predefined generic reasons only</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">No AI analysis; no product-level insight</span></td>
         </tr>
         <tr>
           <td class="feature-name">AI Exchange Agent</td>
-          <td><span class="check">Trainable — learns over time</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">AI agent can be trained on your catalog and customer patterns; automatically improves exchange recommendations as it processes more returns</span></td>
-          <td><span class="cross">Not available</span></td>
+          <td><span class="check">Learns across your entire catalog</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Explains to the shopper exactly why the recommended exchange is a great fit for them. Gets smarter over time by learning from feedback across every product in your catalog.</span></td>
+          <td><span class="partial">Same recommendation regardless of return reason</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Doesn't explain why the recommendation fits the shopper; doesn't learn across products from customer feedback over time</span></td>
         </tr>
         <tr>
           <td class="feature-name">Package protection</td>
-          <td><span class="check">Compliant coverage via insurance partner</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Backed by a licensed insurance carrier — fully compliant, no self-insurance risk for the merchant</span></td>
-          <td><span class="cross">Not offered</span></td>
+          <td><span class="check">Compliant coverage via insurance partner</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Backed by a licensed insurance carrier, fully compliant, with no self-insurance risk for the merchant</span></td>
+          <td><span class="partial">Via Seel (3rd-party partnership)</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Loop partners with Seel to offer package protection. Not native to the platform.</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">International returns</td>
+          <td><span class="check">In-country verification &amp; consolidation</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Redo operates an in-country model across the US, Canada, UK, EU, and Australia. Items are verified and consolidated domestically before being processed, keeping costs low and transit times fast.</span></td>
+          <td><span class="cross">Single shipment back to origin country only</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">No consolidated international model. Every return ships individually across borders: expensive, slow, and a recurring pain point for merchants with international volume.</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Physical logistics</td>
+          <td><span class="check">Physical verification &amp; grading</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Redo handles physical inspection and condition grading of returned items through its own warehouse space and vetted 3PL partners, enabling smarter restocking, resale, and disposition decisions</span></td>
+          <td><span class="cross">No physical logistics offering</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Loop does not offer any physical handling, verification, or grading of returned inventory</span></td>
+        </tr>
+        <tr>
+          <td class="feature-name">Final sale returns</td>
+          <td><span class="check">Native final sale return coverage</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Redo's FSR product lets merchants configure final sale return policies natively, giving shoppers confidence to buy while protecting margin</span></td>
+          <td><span class="partial">Via Seel (3rd-party partnership)</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Loop relies on a Seel partnership for final sale return coverage. Not native to the Loop platform.</span></td>
         </tr>
         <tr>
           <td class="feature-name">Order tracking</td>
-          <td><span class="check">Native branded tracking page</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Fully native to the Redo platform — no separate app or integration required</span></td>
+          <td><span class="check">Native branded tracking page</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Fully native to the Redo platform. No separate app or integration required.</span></td>
           <td><span class="partial">Via Wonderment acquisition (2024)</span><br><span style="font-size:12px;color:var(--text-secondary);margin-top:4px;display:block;">Bolt-on addition, not a native part of the returns experience</span></td>
         </tr>
         <tr>
@@ -811,44 +916,44 @@
 
       <div class="punch-card">
         <div class="punch-number">01</div>
-        <div class="punch-title">Loop uses <em>Stripe.</em> That's an accounting nightmare.</div>
-        <div class="punch-body">When a customer does an exchange in Loop, Stripe collects the delta — not Shopify. That means Shopify never sees that revenue. Merchants are forced to download Loop's "Adjustment Report" just to reconcile their books. Finance teams hate this. Redo creates Shopify draft orders for every exchange — clean, native, no extra step.</div>
-        <div class="punch-callout">"Our CFO was the one who pushed hardest to switch. Stripe in the exchange flow was an accounting nightmare." — Alphalete</div>
+        <div class="punch-title">Your returns are telling you what's wrong. <em>Most platforms aren't listening.</em></div>
+        <div class="punch-body">Every return contains a reason. Loop gives merchants a dropdown list to pick from. Redo captures open-ended responses and runs AI analysis across all of them, surfacing exactly which products have sizing issues, description gaps, or quality problems by SKU. Merchants who use this stop the same return from happening twice. That's not a feature. That's a competitive advantage.</div>
+        <div class="punch-callout">"I love the AI integration and analytics. It pulls all the customers' feedback together and gives you those key highlights. It's just something that takes is very time consuming to go through to find out all of those things." · Amy</div>
       </div>
 
       <div class="punch-card">
         <div class="punch-number">02</div>
         <div class="punch-title">Do the math on <em>what Loop actually costs.</em></div>
-        <div class="punch-body">Most merchants on Loop don't know their all-in number. Walk them through it: monthly software fee + average labels per month × their per-label rate. A brand processing 500 returns/month at $5/label plus a $155 software fee is spending over $2,700/month. Redo: $0. That math is devastating to Loop in any honest conversation.</div>
-        <div class="punch-callout">"They were saving over $100K annually on shipping label costs alone." — ASRV</div>
+        <div class="punch-body">Most merchants on Loop don't know their all-in number. Walk them through it: monthly software fee + average labels per month times their per-label rate. A brand processing 500 returns/month at $5/label plus a $155 software fee is spending over $2,700/month. Redo: $0. That math is devastating to Loop in any honest conversation. And label cost is only one line item.</div>
+        <div class="punch-callout">"The returns has been like a game changer. We've gone from like 10 to 20 plus tickets a week about returns to now maybe there's one. It saved me so much time." · Tatum</div>
       </div>
 
       <div class="punch-card">
         <div class="punch-number">03</div>
         <div class="punch-title">No contract means we <em>have to be better</em> every day.</div>
-        <div class="punch-body">Loop's auto-renewing contracts are its retention strategy, not its product. Brands feel trapped. Loop's support urgency spikes at renewal time — that's the tell. Redo has no contract because we'd rather earn the business every month. That commitment to quality is something Loop structurally can't match.</div>
-        <div class="punch-callout">"No contract gave our Head of CS comfort knowing they had to provide exceptional support whenever we reached out." — Alphalete</div>
+        <div class="punch-body">Loop's auto-renewing contracts are its retention strategy, not its product. Brands feel trapped. Loop's support urgency spikes at renewal time. That's the tell. Redo has no contract because we'd rather earn the business every month. That commitment to quality is something Loop structurally can't match.</div>
+        <div class="punch-callout">"I don't like getting tied in for a year. Usually, you guys, it's like a year, not even a month by month, so I appreciate that." · Aitalia</div>
       </div>
 
       <div class="punch-card">
         <div class="punch-number">04</div>
         <div class="punch-title">Redo is <em>one platform.</em> Loop is one product.</div>
-        <div class="punch-body">Every capability Loop doesn't have is another monthly bill — package protection, order tracking, a support inbox. Most Loop merchants are running 3–5 apps alongside it. Redo consolidates all of that. Show them what they're paying across their stack vs. Redo's $0. The consolidation math often closes deals before the returns comparison even matters.</div>
-        <div class="punch-callout">"They switched from Loop and Route simultaneously. One platform, everything covered." — Alphalete</div>
+        <div class="punch-body">Every capability Loop doesn't have is another monthly bill: package protection, order tracking, a support inbox, warranties, recycling. Most Loop merchants are running 4-6 apps alongside it. Redo consolidates all of that. Show them what they're paying across their stack vs. Redo's $0. The consolidation math often closes deals before the returns comparison even matters.</div>
+        <div class="punch-callout">"I could eliminate Klaviyo. I could eliminate Gorgias. I could eliminate rebuy. I could eliminate the order editing app, and that's like four apps in one plus all these other features. That's such an easy sell." · Mason</div>
       </div>
 
       <div class="punch-card">
         <div class="punch-number">05</div>
-        <div class="punch-title">Feature paywalls mean <em>you pay more to get what you need.</em></div>
-        <div class="punch-body">Fraud detection is locked behind Advanced ($340/mo). Advanced exchanges are gated. Shop-on-site glitches in the lower tier. Loop's upsell model means the support team's job is to push merchants up a plan, not resolve their problem. Redo includes fraud detection, all exchange types, and A/B testing in the base product.</div>
-        <div class="punch-callout">"Key settings are typically kept behind a paywall. Loop support always pushed to subscribe to a higher plan." — ASRV</div>
+        <div class="punch-title">Redo is easier to live in. <em>Your team will tell you.</em></div>
+        <div class="punch-body">There's a version of the Loop conversation that never comes up in demos: what it's actually like to use every day. The login friction. The support escalations that go nowhere. The feeling that the tool is working against you. Merchants who've made the switch say Redo just feels better to operate. That matters more than any feature comparison once you're past the sales process.</div>
+        <div class="punch-callout">"The team is really liking using Redo in the store. They said it just feels a little bit more intuitive and easier to use and not have to constantly log in to Loop and all those things." · Amanda</div>
       </div>
 
       <div class="punch-card">
         <div class="punch-number">06</div>
-        <div class="punch-title">Redo's exchange rates are <em>dramatically higher.</em></div>
-        <div class="punch-body">This is the outcome that matters most: when customers initiate returns, how many convert to exchanges instead of refunds? ASRV's exchange rate went from 13% on Loop to 38% on Redo. That delta — 25 percentage points — represents tens of thousands of dollars in retained revenue per month. Better exchange flows, AI recommendations, and shop-on-site that actually works.</div>
-        <div class="punch-callout">ASRV: 13% exchange rate on Loop → 38% on Redo. $100K+ annual label savings on top.</div>
+        <div class="punch-title">More exchanges. Less refunds. <em>More retained revenue.</em></div>
+        <div class="punch-body">This is the outcome that matters most: when customers initiate returns, how many convert to exchanges instead of refunds? ASRV went from 13% on Loop to 38% on Redo. That 25-point delta represents tens of thousands of dollars in retained revenue per month. Redo's AI exchange recommendations, clean flow, and shop-on-site that actually works make the difference. And merchants who've used both notice it immediately.</div>
+        <div class="punch-callout">"Oh, so much better. I don't know how you feel, but that to me looks like such a better experience." · Lauren</div>
       </div>
 
     </div>
@@ -858,7 +963,7 @@
 
   <!-- WIN STORIES -->
   <div class="section">
-    <div class="section-label">Proof — Real Brands, Real Results</div>
+    <div class="section-label">Proof: Real Brands, Real Results</div>
     <div class="section-title">Three brands that made the switch</div>
     <div class="stories-grid">
 
@@ -916,7 +1021,7 @@
           </div>
           <div>
             <div class="story-col-label redo-label">On Redo</div>
-            <div class="story-text">Full feature access from day one — no paywall, no upgrade conversations, no contracts. Significant cost reduction across software and labels.</div>
+            <div class="story-text">Full feature access from day one. No paywall, no upgrade conversations, no contracts. Significant cost reduction across software and labels.</div>
             <div class="story-stat">
               <div class="story-stat-number">$0</div>
             </div>
@@ -930,69 +1035,10 @@
 
   <div class="section-divider"></div>
 
-  <!-- DISCOVERY QUESTIONS -->
-  <div class="section">
-    <div class="section-label">In the Field</div>
-    <div class="section-title">Discovery questions that open Loop deals</div>
-    <div class="questions-grid">
-
-      <div class="question-item">
-        <div class="question-num">1</div>
-        <div>
-          <div class="question-text">"Walk me through what happens when a customer initiates a return today. Where does it break down?"</div>
-          <div class="question-listen"><strong>Listen for:</strong> Exchanges that get stuck, support tickets that pile up, shop-on-site issues.</div>
-        </div>
-      </div>
-
-      <div class="question-item">
-        <div class="question-num">2</div>
-        <div>
-          <div class="question-text">"What are you paying for returns today — not just the platform fee, but shipping labels and Stripe processing, the whole picture?"</div>
-          <div class="question-listen"><strong>Listen for:</strong> Merchants who don't know their all-in number. Do the math for them live.</div>
-        </div>
-      </div>
-
-      <div class="question-item">
-        <div class="question-num">3</div>
-        <div>
-          <div class="question-text">"When's the last time you tried to get support from Loop? How'd that go?"</div>
-          <div class="question-listen"><strong>Listen for:</strong> Slow responses, being pushed toward a plan upgrade, feeling like a number.</div>
-        </div>
-      </div>
-
-      <div class="question-item">
-        <div class="question-num">4</div>
-        <div>
-          <div class="question-text">"Are you under contract right now? When does it renew?"</div>
-          <div class="question-listen"><strong>Listen for:</strong> Frustration about being locked in. Qualify timeline and begin building the business case for renewal.</div>
-        </div>
-      </div>
-
-      <div class="question-item">
-        <div class="question-num">5</div>
-        <div>
-          <div class="question-text">"How are you handling exchanges — can customers shop your full catalog or just swap for the same item?"</div>
-          <div class="question-listen"><strong>Listen for:</strong> Feature limitations, plan upgrade frustrations, exchange rate disappointment.</div>
-        </div>
-      </div>
-
-      <div class="question-item">
-        <div class="question-num">6</div>
-        <div>
-          <div class="question-text">"Are you using other tools alongside Loop — package protection, order tracking, customer support? What does that stack cost you?"</div>
-          <div class="question-listen"><strong>Listen for:</strong> Multiple app bills, coordination pain, desire to consolidate. This is often where the biggest dollar delta lives.</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-
   <!-- WHAT LOOP SAYS (FUD counter) -->
   <div class="section">
     <div class="section-label">What Loop Says About Us</div>
-    <div class="section-title">Their FUD — and the truth</div>
+    <div class="section-title">Their FUD and the truth</div>
     <table class="fud-table">
       <thead>
         <tr>
@@ -1003,7 +1049,7 @@
       <tbody>
         <tr>
           <td class="fud-text">"Redo is new and unproven."</td>
-          <td class="truth-text">400+ brands have switched <em>from Loop to Redo</em>. We process millions of returns annually. ASRV, Alphalete, Liquid Death — not exactly small names.</td>
+          <td class="truth-text">400+ brands have switched <em>from Loop to Redo</em>. We process millions of returns annually. ASRV, Alphalete, Liquid Death, Cozy Earth, Malbon, Dagne Dover. Not exactly small names.</td>
         </tr>
         <tr>
           <td class="fud-text">"Free means you get what you pay for."</td>
@@ -1011,15 +1057,15 @@
         </tr>
         <tr>
           <td class="fud-text">"They ship buggy code."</td>
-          <td class="truth-text">We ship fast and iterate fast. Our merchants have direct access to engineering when issues arise. Loop's "stability" comes from slow development — and their shop-on-site is glitchy enough that merchants have had to turn it off entirely.</td>
+          <td class="truth-text">We ship fast and iterate fast. Our merchants have direct access to engineering when issues arise. That pace means the platform is always improving: new features, fixes, and optimizations ship on a rolling basis rather than waiting for a scheduled release cycle.</td>
         </tr>
         <tr>
           <td class="fud-text">"They don't have enterprise integrations."</td>
-          <td class="truth-text">Ask which integrations specifically. Our list is growing rapidly and we build custom when needed. Loop's years of integrations often don't matter because merchants' core tools (Shopify, Gorgias, Klaviyo) are already covered.</td>
+          <td class="truth-text">Ask which integrations specifically. Our integration list has grown rapidly and we continue building for our merchants, including completely custom returns integrations on custom-built tech stacks and non-Shopify platforms. And merchants' core tools (Shopify, Gorgias, Klaviyo) are already covered.</td>
         </tr>
         <tr>
           <td class="fud-text">"Switching is risky and disruptive."</td>
-          <td class="truth-text">Redo goes live in 45 minutes. We'll run parallel for as long as needed. And with no contract, if we don't deliver you can leave tomorrow. Loop can't say that.</td>
+          <td class="truth-text">Redo goes live in 45 minutes. We'll run parallel for as long as needed. And with no contract, if we don't deliver, you can leave tomorrow.</td>
         </tr>
       </tbody>
     </table>
@@ -1046,7 +1092,7 @@
       </div>
       <div class="proof-card">
         <div class="proof-number">$<span class="accent">0</span></div>
-        <div class="proof-label">Software fee — ever</div>
+        <div class="proof-label">Software fee. Ever.</div>
       </div>
     </div>
     <div style="margin-top:16px;padding:24px 32px;background:var(--surface-bg);border:1px solid var(--divider);border-radius:2px;">
@@ -1075,7 +1121,7 @@
   <div class="closing">
     <div>
       <div class="closing-headline">Ready to see the difference firsthand?</div>
-      <div class="closing-sub">We'll walk through the full platform — exchanges, the draft order flow, A/B testing, and everything else — in under 30 minutes. No contract required, obviously.</div>
+      <div class="closing-sub">We'll walk through the full platform: exchanges, the draft order flow, A/B testing, and everything else, in under 30 minutes. No contract required, obviously.</div>
     </div>
     <a href="https://redo.com" class="closing-cta" target="_blank">Book a Demo</a>
   </div>
@@ -1085,7 +1131,7 @@
 <!-- ── SITE FOOTER ────────────────────────────────────────────── -->
 <footer class="site-footer">
   <div class="footer-left">Redo · April 2026 · Competitive Intelligence</div>
-  <div class="footer-right">Confidential</div>
+  <div class="footer-right"></div>
 </footer>
 
 </body>
